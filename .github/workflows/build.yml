@@ -64,7 +64,13 @@ jobs:
             qt6-tools-dev-tools \
             xorg-dev \
             reprepro \
-            gnupg
+            gnupg \
+            libavcodec-dev \
+            libavfilter-dev \
+            libavformat-dev \
+            libavutil-dev \
+            libswresample-dev \
+            libswscale-dev
 
       - name: clone repository and build package
         run: |
