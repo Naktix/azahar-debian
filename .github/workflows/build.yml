@@ -30,7 +30,13 @@ jobs:
           curl \
           jq
 
-          echo "tag=$(curl -fsSL https://api.github.com/repos/azahar-emu/azahar/releases/latest | jq -r '.tag_name')" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          tag="$(curl --fail --silent --show-error --location \
+          --retry 3 --retry-delay 2 \
+          https://api.github.com/repos/azahar-emu/azahar/releases/latest \
+          | jq -er '.tag_name | strings | select(length > 0)')"
+          printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
+          echo "Release tag: $tag"
 
       - name: check version
         run: |
